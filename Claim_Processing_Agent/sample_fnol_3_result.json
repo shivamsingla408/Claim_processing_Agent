@@ -1,0 +1,24 @@
+{
+  "extractedFields": {
+    "policy_number": "AUTO-2024-99887",
+    "policyholder_name": "David Thompson",
+    "effective_date": "02/01/2024",
+    "expiry_date": "02/01/2025",
+    "incident_date": "04/15/2024",
+    "incident_time": "11:45 PM",
+    "incident_location": "Remote area off County Road 42, Rural Township",
+    "incident_description": "Vehicle reported stolen and later found burned. Circumstances appear suspicious and inconsistent with initial police report. Timeline of events contains several questionable discrepancies. Vehicle was reported missing 3 hours after alleged theft.",
+    "claimant_name": "David Thompson",
+    "claimant_phone": "(555) 987-6543",
+    "claimant_email": "d.thompson@email.com",
+    "asset_type": "2023 BMW X5",
+    "asset_id": "5UXCR6C04P9L12345",
+    "estimated_damage": 67500.0,
+    "claim_type": "Comprehensive - Theft/Fire",
+    "attachments": "Police Report, Fire Department Report",
+    "initial_estimate": 67500.0
+  },
+  "missingFields": [],
+  "recommendedRoute": "Investigation Queue",
+  "reasoning": "Fraud indicators detected: inconsistent, suspicious, questionable"
+}

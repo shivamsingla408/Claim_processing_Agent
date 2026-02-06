@@ -1,0 +1,37 @@
+[
+  {
+    "filename": "sample_fnol_1.txt",
+    "policy_number": "AUTO-2024-78945",
+    "route": "Fast-Track",
+    "estimated_damage": 2850.0,
+    "missing_fields_count": 0
+  },
+  {
+    "filename": "sample_fnol_2.txt",
+    "policy_number": "AUTO-2024-65432",
+    "route": "Manual Review",
+    "estimated_damage": 18500.0,
+    "missing_fields_count": 1
+  },
+  {
+    "filename": "sample_fnol_3.txt",
+    "policy_number": "AUTO-2024-99887",
+    "route": "Investigation Queue",
+    "estimated_damage": 67500.0,
+    "missing_fields_count": 0
+  },
+  {
+    "filename": "sample_fnol_4.txt",
+    "policy_number": "AUTO-2024-44556",
+    "route": "Specialist Queue",
+    "estimated_damage": 15200.0,
+    "missing_fields_count": 0
+  },
+  {
+    "filename": "sample_fnol_5.txt",
+    "policy_number": "AUTO-2024-12389",
+    "route": "Standard Processing",
+    "estimated_damage": 38750.0,
+    "missing_fields_count": 0
+  }
+]

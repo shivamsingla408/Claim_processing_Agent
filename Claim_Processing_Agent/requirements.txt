@@ -1,0 +1,8 @@
+# Autonomous Insurance Claims Processing Agent
+# Python Dependencies
+
+# PDF processing (optional - for PDF support)
+PyPDF2>=3.0.0
+
+# No other dependencies required - uses Python standard library
+# (re, json, pathlib, datetime)

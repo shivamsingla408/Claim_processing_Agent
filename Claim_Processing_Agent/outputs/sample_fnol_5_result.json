@@ -1,0 +1,26 @@
+{
+  "extractedFields": {
+    "policy_number": "AUTO-2024-12389",
+    "policyholder_name": "Amanda Williams",
+    "effective_date": "01/05/2024",
+    "expiry_date": "01/05/2025",
+    "incident_date": "04/20/2024",
+    "incident_time": "3:45 PM",
+    "incident_location": "789 Commerce Drive, Dallas, TX 75201",
+    "incident_description": "Head-on collision with another vehicle. Driver swerved to avoid debris in roadway and crossed center line, colliding with oncoming traffic. Significant front-end damage to both vehicles. Airbags deployed.",
+    "claimant_name": "Amanda Williams",
+    "claimant_phone": "(214) 555-7890",
+    "claimant_email": "a.williams@email.com",
+    "third_party_name": "Patricia Brown",
+    "third_party_contact": "(214) 555-3344",
+    "asset_type": "2023 Tesla Model 3",
+    "asset_id": "5YJ3E1EA9PF123456",
+    "estimated_damage": 38750.0,
+    "claim_type": "Collision - Property Damage",
+    "attachments": "Police Report, Photos (12), Tow Receipt",
+    "initial_estimate": 38750.0
+  },
+  "missingFields": [],
+  "recommendedRoute": "Standard Processing",
+  "reasoning": "Estimated damage $38,750.00 requires standard processing"
+}

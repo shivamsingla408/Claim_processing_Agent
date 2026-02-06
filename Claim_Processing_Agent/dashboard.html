@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims Processing Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .routing-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .routing-section h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+        
+        .route-item {
+            margin-bottom: 20px;
+        }
+        
+        .route-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .route-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .route-count {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .route-bar {
+            height: 30px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .route-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            transition: width 1s ease-out;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .claims-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        
+        .claim-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .claim-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .claim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .claim-policy {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        
+        .claim-route {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .route-fast-track {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .route-manual {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .route-investigation {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .route-specialist {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .route-standard {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .claim-detail {
+            margin-bottom: 12px;
+        }
+        
+        .claim-detail-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 3px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .claim-detail-value {
+            color: #333;
+            font-size: 1em;
+        }
+        
+        .claim-damage {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 15px 0;
+        }
+        
+        .claim-reasoning {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .missing-fields {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+        
+        .missing-fields-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .missing-fields-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .missing-fields-list li {
+            color: #856404;
+            margin: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .missing-fields-list li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Insurance Claims Processing Dashboard</h1>
+            <p>Autonomous FNOL Processing System - Real-time Analytics</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">📋</div>
+                <div class="value" id="total-claims">5</div>
+                <div class="label">Total Claims</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">💰</div>
+                <div class="value" id="total-damage">$142,800</div>
+                <div class="label">Total Damage</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">📊</div>
+                <div class="value" id="avg-damage">$28,560</div>
+                <div class="label">Average Damage</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">⚡</div>
+                <div class="value" id="fast-track">1</div>
+                <div class="label">Fast-Tracked</div>
+            </div>
+        </div>
+        
+        <div class="routing-section">
+            <h2>📍 Routing Distribution</h2>
+            <div id="routing-bars"></div>
+        </div>
+        
+        <div class="routing-section">
+            <h2>📄 Processed Claims</h2>
+            <div class="claims-grid" id="claims-grid"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Sample data from processing results
+        const claimsData = [
+            {
+                filename: "sample_fnol_1.txt",
+                policy_number: "AUTO-2024-78945",
+                policyholder: "Sarah Johnson",
+                route: "Fast-Track",
+                estimated_damage: 2850,
+                reasoning: "Estimated damage $2,850.00 is below $25,000 threshold",
+                missingFields: [],
+                incident_date: "03/22/2024",
+                claim_type: "Property Damage"
+            },
+            {
+                filename: "sample_fnol_2.txt",
+                policy_number: "AUTO-2024-65432",
+                policyholder: "Robert Martinez",
+                route: "Manual Review",
+                estimated_damage: 18500,
+                reasoning: "Missing mandatory fields: Claim Type",
+                missingFields: ["Claim Type"],
+                incident_date: "04/10/2024",
+                claim_type: "N/A"
+            },
+            {
+                filename: "sample_fnol_3.txt",
+                policy_number: "AUTO-2024-99887",
+                policyholder: "David Thompson",
+                route: "Investigation Queue",
+                estimated_damage: 67500,
+                reasoning: "Fraud indicators detected: inconsistent, suspicious, questionable",
+                missingFields: [],
+                incident_date: "04/15/2024",
+                claim_type: "Comprehensive - Theft/Fire"
+            },
+            {
+                filename: "sample_fnol_4.txt",
+                policy_number: "AUTO-2024-44556",
+                policyholder: "Emily Chen",
+                route: "Specialist Queue",
+                estimated_damage: 15200,
+                reasoning: "Claim involves bodily injury requiring specialist review",
+                missingFields: [],
+                incident_date: "04/18/2024",
+                claim_type: "Bodily Injury and Property Damage"
+            },
+            {
+                filename: "sample_fnol_5.txt",
+                policy_number: "AUTO-2024-12389",
+                policyholder: "Amanda Williams",
+                route: "Standard Processing",
+                estimated_damage: 38750,
+                reasoning: "Estimated damage $38,750.00 requires standard processing",
+                missingFields: [],
+                incident_date: "04/20/2024",
+                claim_type: "Collision - Property Damage"
+            }
+        ];
+        
+        // Calculate statistics
+        const totalDamage = claimsData.reduce((sum, claim) => sum + claim.estimated_damage, 0);
+        const avgDamage = totalDamage / claimsData.length;
+        
+        document.getElementById('total-claims').textContent = claimsData.length;
+        document.getElementById('total-damage').textContent = `$${totalDamage.toLocaleString()}`;
+        document.getElementById('avg-damage').textContent = `$${Math.round(avgDamage).toLocaleString()}`;
+        document.getElementById('fast-track').textContent = claimsData.filter(c => c.route === 'Fast-Track').length;
+        
+        // Calculate routing distribution
+        const routeCounts = {};
+        claimsData.forEach(claim => {
+            routeCounts[claim.route] = (routeCounts[claim.route] || 0) + 1;
+        });
+        
+        // Render routing bars
+        const routingBars = document.getElementById('routing-bars');
+        Object.entries(routeCounts).forEach(([route, count]) => {
+            const percentage = (count / claimsData.length) * 100;
+            const routeItem = document.createElement('div');
+            routeItem.className = 'route-item';
+            routeItem.innerHTML = `
+                <div class="route-header">
+                    <span class="route-name">${route}</span>
+                    <span class="route-count">${count}</span>
+                </div>
+                <div class="route-bar">
+                    <div class="route-bar-fill" style="width: ${percentage}%">
+                        ${percentage.toFixed(0)}%
+                    </div>
+                </div>
+            `;
+            routingBars.appendChild(routeItem);
+        });
+        
+        // Render claim cards
+        const claimsGrid = document.getElementById('claims-grid');
+        claimsData.forEach(claim => {
+            const routeClass = `route-${claim.route.toLowerCase().replace(/\s+/g, '-')}`;
+            
+            let missingFieldsHTML = '';
+            if (claim.missingFields.length > 0) {
+                missingFieldsHTML = `
+                    <div class="missing-fields">
+                        <div class="missing-fields-title">Missing Fields:</div>
+                        <ul class="missing-fields-list">
+                            ${claim.missingFields.map(field => `<li>${field}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            const claimCard = document.createElement('div');
+            claimCard.className = 'claim-card';
+            claimCard.innerHTML = `
+                <div class="claim-header">
+                    <div class="claim-policy">${claim.policy_number}</div>
+                    <div class="claim-route ${routeClass}">${claim.route}</div>
+                </div>
+                <div class="claim-detail">
+                    <div class="claim-detail-label">Policyholder</div>
+                    <div class="claim-detail-value">${claim.policyholder}</div>
+                </div>
+                <div class="claim-detail">
+                    <div class="claim-detail-label">Incident Date</div>
+                    <div class="claim-detail-value">${claim.incident_date}</div>
+                </div>
+                <div class="claim-detail">
+                    <div class="claim-detail-label">Claim Type</div>
+                    <div class="claim-detail-value">${claim.claim_type}</div>
+                </div>
+                <div class="claim-damage">$${claim.estimated_damage.toLocaleString()}</div>
+                <div class="claim-reasoning">
+                    <strong>Routing Reason:</strong><br>
+                    ${claim.reasoning}
+                </div>
+                ${missingFieldsHTML}
+            `;
+            claimsGrid.appendChild(claimCard);
+        });
+    </script>
+</body>
+</html>

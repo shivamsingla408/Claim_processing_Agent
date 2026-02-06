@@ -1,0 +1,35 @@
+FIRST NOTICE OF LOSS - AUTOMOBILE CLAIM
+
+Policy Information:
+Policy Number: AUTO-2024-44556
+Policyholder Name: Emily Chen
+Effective Date: 03/10/2024
+Expiry Date: 03/10/2025
+
+Incident Information:
+Incident Date: 04/18/2024
+Incident Time: 8:15 AM
+Incident Location: Intersection of 5th Street and Main Avenue, Boston, MA 02108
+Incident Description: T-bone collision at intersection. Driver ran red light and struck insured vehicle on passenger side. Driver and passenger both transported to hospital with injuries.
+
+Involved Parties:
+Claimant Name: Emily Chen
+Claimant Phone: (617) 555-2468
+Claimant Email: emily.chen@email.com
+
+Third Party: James Wilson
+Third Party Contact: (617) 555-8899
+
+Asset Details:
+Asset Type: 2022 Honda CR-V
+Asset ID: 2HKRS3H79NH123456
+Estimated Damage: $15,200.00
+
+Other Information:
+Claim Type: Bodily Injury and Property Damage
+Attachments: Police Report, Medical Records, Photos
+Initial Estimate: $15,200.00
+
+Medical Information:
+Injuries Reported: Driver - whiplash and bruised ribs; Passenger - fractured wrist and concussion
+Hospital: Boston General Hospital

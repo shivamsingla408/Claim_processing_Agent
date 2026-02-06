@@ -1,0 +1,26 @@
+{
+  "extractedFields": {
+    "policy_number": "AUTO-2024-78945",
+    "policyholder_name": "Sarah Johnson",
+    "effective_date": "01/15/2024",
+    "expiry_date": "01/15/2025",
+    "incident_date": "03/22/2024",
+    "incident_time": "2:30 PM",
+    "incident_location": "456 Oak Avenue, Chicago, IL 60614",
+    "incident_description": "Minor fender bender in parking lot. Driver backed into insured vehicle while parking. Low-speed impact, minimal damage to rear bumper.",
+    "claimant_name": "Sarah Johnson",
+    "claimant_phone": "(312) 555-1234",
+    "claimant_email": "sarah.johnson@email.com",
+    "third_party_name": "Michael Davis",
+    "third_party_contact": "(312) 555-5678",
+    "asset_type": "2021 Toyota Camry",
+    "asset_id": "4T1B11HK5MU123456",
+    "estimated_damage": 2850.0,
+    "claim_type": "Property Damage",
+    "attachments": "Photos (3), Witness Statement",
+    "initial_estimate": 2850.0
+  },
+  "missingFields": [],
+  "recommendedRoute": "Fast-Track",
+  "reasoning": "Estimated damage $2,850.00 is below $25,000 threshold"
+}

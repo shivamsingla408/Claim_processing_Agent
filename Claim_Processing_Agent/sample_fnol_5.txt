@@ -1,0 +1,31 @@
+FIRST NOTICE OF LOSS - AUTOMOBILE CLAIM
+
+Policy Information:
+Policy Number: AUTO-2024-12389
+Policyholder Name: Amanda Williams
+Effective Date: 01/05/2024
+Expiry Date: 01/05/2025
+
+Incident Information:
+Incident Date: 04/20/2024
+Incident Time: 3:45 PM
+Incident Location: 789 Commerce Drive, Dallas, TX 75201
+Incident Description: Head-on collision with another vehicle. Driver swerved to avoid debris in roadway and crossed center line, colliding with oncoming traffic. Significant front-end damage to both vehicles. Airbags deployed.
+
+Involved Parties:
+Claimant Name: Amanda Williams
+Claimant Phone: (214) 555-7890
+Claimant Email: a.williams@email.com
+
+Third Party: Patricia Brown
+Third Party Contact: (214) 555-3344
+
+Asset Details:
+Asset Type: 2023 Tesla Model 3
+Asset ID: 5YJ3E1EA9PF123456
+Estimated Damage: $38,750.00
+
+Other Information:
+Claim Type: Collision - Property Damage
+Attachments: Police Report, Photos (12), Tow Receipt
+Initial Estimate: $38,750.00

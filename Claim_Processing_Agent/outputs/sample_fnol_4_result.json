@@ -1,0 +1,26 @@
+{
+  "extractedFields": {
+    "policy_number": "AUTO-2024-44556",
+    "policyholder_name": "Emily Chen",
+    "effective_date": "03/10/2024",
+    "expiry_date": "03/10/2025",
+    "incident_date": "04/18/2024",
+    "incident_time": "8:15 AM",
+    "incident_location": "Intersection of 5th Street and Main Avenue, Boston, MA 02108",
+    "incident_description": "T-bone collision at intersection. Driver ran red light and struck insured vehicle on passenger side. Driver and passenger both transported to hospital with injuries.",
+    "claimant_name": "Emily Chen",
+    "claimant_phone": "(617) 555-2468",
+    "claimant_email": "emily.chen@email.com",
+    "third_party_name": "James Wilson",
+    "third_party_contact": "(617) 555-8899",
+    "asset_type": "2022 Honda CR-V",
+    "asset_id": "2HKRS3H79NH123456",
+    "estimated_damage": 15200.0,
+    "claim_type": "Bodily Injury and Property Damage",
+    "attachments": "Police Report, Medical Records, Photos",
+    "initial_estimate": 15200.0
+  },
+  "missingFields": [],
+  "recommendedRoute": "Specialist Queue",
+  "reasoning": "Claim involves bodily injury requiring specialist review"
+}

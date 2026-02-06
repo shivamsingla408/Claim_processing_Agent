@@ -1,0 +1,19 @@
+{
+  "extractedFields": {
+    "policy_number": "AUTO-2024-65432",
+    "policyholder_name": "Robert Martinez",
+    "incident_date": "04/10/2024",
+    "incident_location": "Highway 101, San Francisco, CA",
+    "incident_description": "Multi-vehicle accident during heavy rain. Vehicle hydroplaned and struck guardrail.",
+    "claimant_name": "Robert Martinez",
+    "claimant_email": "r.martinez@email.com",
+    "asset_type": "2019 Ford F-150",
+    "estimated_damage": 18500.0,
+    "attachments": "Police Report, Photos"
+  },
+  "missingFields": [
+    "Claim Type"
+  ],
+  "recommendedRoute": "Manual Review",
+  "reasoning": "Missing mandatory fields: Claim Type"
+}
